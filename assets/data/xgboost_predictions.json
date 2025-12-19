@@ -1,0 +1,1981 @@
+{
+  "model_info": {
+    "algorithm": "XGBoost",
+    "hyperparameters": {
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_child_weight": 2,
+      "n_estimators": 100
+    },
+    "training_samples": 6974826,
+    "features": [
+      "latitude",
+      "longitude",
+      "month",
+      "hour",
+      "day_of_year"
+    ]
+  },
+  "thresholds": {
+    "rendah_max": 19.0,
+    "sedang_max": 80.0
+  },
+  "danger_levels": [
+    "Rendah",
+    "Sedang",
+    "Tinggi"
+  ],
+  "provinces": {
+    "Aceh": {
+      "province_info": {
+        "name": "Aceh",
+        "min_lat": 2.0129,
+        "max_lat": 5.9023,
+        "min_lon": 95.0142,
+        "max_lon": 98.2836,
+        "center_lat": 4.246,
+        "center_lon": 96.933,
+        "avg_amplitude": 21.37
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 22.32,
+          "max_amplitude": 286.4,
+          "min_amplitude": 0.7,
+          "std_amplitude": 19.32,
+          "count": 42924,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 41890,
+            "Sedang": 1034,
+            "Tinggi": 0
+          },
+          "representative_lat": 4.4626,
+          "representative_lon": 96.368
+        },
+        "2": {
+          "avg_amplitude": 19.42,
+          "max_amplitude": 309.9,
+          "min_amplitude": 0.8,
+          "std_amplitude": 16.1,
+          "count": 62362,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 61567,
+            "Sedang": 795,
+            "Tinggi": 0
+          },
+          "representative_lat": 3.1664,
+          "representative_lon": 97.4805
+        },
+        "3": {
+          "avg_amplitude": 19.6,
+          "max_amplitude": 261.4,
+          "min_amplitude": 0.7,
+          "std_amplitude": 16.17,
+          "count": 69598,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 68830,
+            "Sedang": 768,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.2302,
+          "representative_lon": 98.1383
+        },
+        "4": {
+          "avg_amplitude": 22.03,
+          "max_amplitude": 310.5,
+          "min_amplitude": 0.7,
+          "std_amplitude": 18.51,
+          "count": 106014,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 105330,
+            "Sedang": 684,
+            "Tinggi": 0
+          },
+          "representative_lat": 4.055,
+          "representative_lon": 97.8481
+        },
+        "5": {
+          "avg_amplitude": 22.22,
+          "max_amplitude": 295.2,
+          "min_amplitude": 0.8,
+          "std_amplitude": 19.08,
+          "count": 79530,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 75972,
+            "Sedang": 3558,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.5032,
+          "representative_lon": 96.3418
+        },
+        "6": {
+          "avg_amplitude": 20.78,
+          "max_amplitude": 378.1,
+          "min_amplitude": 0.8,
+          "std_amplitude": 16.58,
+          "count": 38906,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 36247,
+            "Sedang": 2659,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.6361,
+          "representative_lon": 97.7085
+        },
+        "7": {
+          "avg_amplitude": 21.26,
+          "max_amplitude": 270.9,
+          "min_amplitude": 0.7,
+          "std_amplitude": 16.52,
+          "count": 27772,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 22318,
+            "Sedang": 5454,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.1653,
+          "representative_lon": 97.2986
+        },
+        "8": {
+          "avg_amplitude": 22.0,
+          "max_amplitude": 320.2,
+          "min_amplitude": 0.8,
+          "std_amplitude": 18.89,
+          "count": 23467,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 21390,
+            "Sedang": 2077,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.6934,
+          "representative_lon": 97.8306
+        },
+        "9": {
+          "avg_amplitude": 22.3,
+          "max_amplitude": 256.2,
+          "min_amplitude": 0.9,
+          "std_amplitude": 17.46,
+          "count": 23737,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 19327,
+            "Sedang": 4410,
+            "Tinggi": 0
+          },
+          "representative_lat": 4.2226,
+          "representative_lon": 97.7674
+        },
+        "10": {
+          "avg_amplitude": 26.03,
+          "max_amplitude": 250.3,
+          "min_amplitude": 0.8,
+          "std_amplitude": 21.53,
+          "count": 14749,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 9124,
+            "Sedang": 5625,
+            "Tinggi": 0
+          },
+          "representative_lat": 3.7881,
+          "representative_lon": 97.9257
+        },
+        "11": {
+          "avg_amplitude": 24.27,
+          "max_amplitude": 256.8,
+          "min_amplitude": 0.8,
+          "std_amplitude": 21.17,
+          "count": 16973,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 12462,
+            "Sedang": 4511,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.3192,
+          "representative_lon": 98.1131
+        },
+        "12": {
+          "avg_amplitude": 23.89,
+          "max_amplitude": 192.3,
+          "min_amplitude": 0.8,
+          "std_amplitude": 20.85,
+          "count": 5000,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 3927,
+            "Sedang": 1073,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.9926,
+          "representative_lon": 97.6682
+        }
+      },
+      "total_records": 511032
+    },
+    "Bangka Belitung": {
+      "province_info": {
+        "name": "Bangka Belitung",
+        "min_lat": -3.3341,
+        "max_lat": -1.5041,
+        "min_lon": 105.1141,
+        "max_lon": 108.8323,
+        "center_lat": -2.3892,
+        "center_lon": 106.3608,
+        "avg_amplitude": 24.25
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 26.15,
+          "max_amplitude": 336.5,
+          "min_amplitude": 0.9,
+          "std_amplitude": 24.01,
+          "count": 25335,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 18961,
+            "Sedang": 6374,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.9031,
+          "representative_lon": 107.7505
+        },
+        "2": {
+          "avg_amplitude": 25.68,
+          "max_amplitude": 375.9,
+          "min_amplitude": 1.0,
+          "std_amplitude": 22.73,
+          "count": 31813,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 26324,
+            "Sedang": 5489,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.9729,
+          "representative_lon": 107.6106
+        },
+        "3": {
+          "avg_amplitude": 26.03,
+          "max_amplitude": 333.8,
+          "min_amplitude": 1.0,
+          "std_amplitude": 23.31,
+          "count": 41028,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 33936,
+            "Sedang": 7092,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.0381,
+          "representative_lon": 105.245
+        },
+        "4": {
+          "avg_amplitude": 26.31,
+          "max_amplitude": 392.6,
+          "min_amplitude": 1.0,
+          "std_amplitude": 23.74,
+          "count": 115729,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 90974,
+            "Sedang": 24755,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.7714,
+          "representative_lon": 105.4663
+        },
+        "5": {
+          "avg_amplitude": 24.13,
+          "max_amplitude": 393.6,
+          "min_amplitude": 1.0,
+          "std_amplitude": 22.31,
+          "count": 60512,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 49219,
+            "Sedang": 11293,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.47,
+          "representative_lon": 105.9386
+        },
+        "6": {
+          "avg_amplitude": 22.38,
+          "max_amplitude": 350.3,
+          "min_amplitude": 0.9,
+          "std_amplitude": 20.83,
+          "count": 38513,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 33742,
+            "Sedang": 4771,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.1247,
+          "representative_lon": 105.9598
+        },
+        "7": {
+          "avg_amplitude": 20.58,
+          "max_amplitude": 374.9,
+          "min_amplitude": 1.0,
+          "std_amplitude": 20.7,
+          "count": 18767,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 17547,
+            "Sedang": 1220,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.0432,
+          "representative_lon": 105.8934
+        },
+        "8": {
+          "avg_amplitude": 19.43,
+          "max_amplitude": 214.6,
+          "min_amplitude": 1.2,
+          "std_amplitude": 17.94,
+          "count": 3482,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 3457,
+            "Sedang": 25,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.2902,
+          "representative_lon": 105.8173
+        },
+        "9": {
+          "avg_amplitude": 18.16,
+          "max_amplitude": 219.7,
+          "min_amplitude": 0.8,
+          "std_amplitude": 14.58,
+          "count": 32266,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 32265,
+            "Sedang": 1,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.3633,
+          "representative_lon": 105.8244
+        },
+        "10": {
+          "avg_amplitude": 19.41,
+          "max_amplitude": 357.9,
+          "min_amplitude": 1.0,
+          "std_amplitude": 16.82,
+          "count": 19535,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 19524,
+            "Sedang": 11,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.7951,
+          "representative_lon": 107.6584
+        },
+        "11": {
+          "avg_amplitude": 23.0,
+          "max_amplitude": 408.4,
+          "min_amplitude": 1.0,
+          "std_amplitude": 20.19,
+          "count": 47158,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 42293,
+            "Sedang": 4865,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.7937,
+          "representative_lon": 106.6312
+        },
+        "12": {
+          "avg_amplitude": 23.85,
+          "max_amplitude": 374.8,
+          "min_amplitude": 1.1,
+          "std_amplitude": 22.07,
+          "count": 8536,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 7698,
+            "Sedang": 838,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.0395,
+          "representative_lon": 105.1537
+        }
+      },
+      "total_records": 442674
+    },
+    "Bengkulu": {
+      "province_info": {
+        "name": "Bengkulu",
+        "min_lat": -5.5036,
+        "max_lat": -2.2783,
+        "min_lon": 101.023,
+        "max_lon": 103.7572,
+        "center_lat": -3.513,
+        "center_lon": 102.2924,
+        "avg_amplitude": 25.18
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 23.39,
+          "max_amplitude": 407.3,
+          "min_amplitude": 1.2,
+          "std_amplitude": 20.59,
+          "count": 90136,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 90113,
+            "Sedang": 23,
+            "Tinggi": 0
+          },
+          "representative_lat": -4.3225,
+          "representative_lon": 103.0885
+        },
+        "2": {
+          "avg_amplitude": 23.49,
+          "max_amplitude": 363.5,
+          "min_amplitude": 1.1,
+          "std_amplitude": 20.96,
+          "count": 137948,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 137765,
+            "Sedang": 183,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.5031,
+          "representative_lon": 102.8664
+        },
+        "3": {
+          "avg_amplitude": 25.76,
+          "max_amplitude": 387.6,
+          "min_amplitude": 1.2,
+          "std_amplitude": 23.52,
+          "count": 105818,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 104978,
+            "Sedang": 840,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.8376,
+          "representative_lon": 103.7087
+        },
+        "4": {
+          "avg_amplitude": 25.91,
+          "max_amplitude": 490.0,
+          "min_amplitude": 1.2,
+          "std_amplitude": 24.15,
+          "count": 213739,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 213367,
+            "Sedang": 372,
+            "Tinggi": 0
+          },
+          "representative_lat": -4.9264,
+          "representative_lon": 103.6748
+        },
+        "5": {
+          "avg_amplitude": 25.21,
+          "max_amplitude": 426.5,
+          "min_amplitude": 1.3,
+          "std_amplitude": 23.4,
+          "count": 103226,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 102655,
+            "Sedang": 571,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.844,
+          "representative_lon": 101.6969
+        },
+        "6": {
+          "avg_amplitude": 23.31,
+          "max_amplitude": 358.5,
+          "min_amplitude": 1.3,
+          "std_amplitude": 20.96,
+          "count": 72580,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 72576,
+            "Sedang": 4,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.6163,
+          "representative_lon": 102.8984
+        },
+        "7": {
+          "avg_amplitude": 20.35,
+          "max_amplitude": 275.8,
+          "min_amplitude": 1.4,
+          "std_amplitude": 16.57,
+          "count": 28208,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 28208,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.9499,
+          "representative_lon": 103.5656
+        },
+        "8": {
+          "avg_amplitude": 19.56,
+          "max_amplitude": 189.5,
+          "min_amplitude": 1.6,
+          "std_amplitude": 15.67,
+          "count": 10072,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 10072,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.018,
+          "representative_lon": 101.8328
+        },
+        "9": {
+          "avg_amplitude": 19.52,
+          "max_amplitude": 291.9,
+          "min_amplitude": 1.4,
+          "std_amplitude": 16.44,
+          "count": 37526,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 37526,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.6446,
+          "representative_lon": 102.7875
+        },
+        "10": {
+          "avg_amplitude": 19.36,
+          "max_amplitude": 270.4,
+          "min_amplitude": 1.5,
+          "std_amplitude": 15.93,
+          "count": 38479,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 38479,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.9545,
+          "representative_lon": 101.8281
+        },
+        "11": {
+          "avg_amplitude": 22.65,
+          "max_amplitude": 310.3,
+          "min_amplitude": 1.1,
+          "std_amplitude": 20.28,
+          "count": 75915,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 75915,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.839,
+          "representative_lon": 103.0238
+        },
+        "12": {
+          "avg_amplitude": 24.7,
+          "max_amplitude": 320.2,
+          "min_amplitude": 1.3,
+          "std_amplitude": 21.1,
+          "count": 19292,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 19292,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.8142,
+          "representative_lon": 103.7383
+        }
+      },
+      "total_records": 932939
+    },
+    "Jambi": {
+      "province_info": {
+        "name": "Jambi",
+        "min_lat": -2.7671,
+        "max_lat": -0.7407,
+        "min_lon": 101.1297,
+        "max_lon": 104.4959,
+        "center_lat": -1.6632,
+        "center_lon": 102.8355,
+        "avg_amplitude": 23.43
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 23.27,
+          "max_amplitude": 437.1,
+          "min_amplitude": 1.0,
+          "std_amplitude": 21.07,
+          "count": 107916,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 107916,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.4476,
+          "representative_lon": 104.3017
+        },
+        "2": {
+          "avg_amplitude": 22.65,
+          "max_amplitude": 408.2,
+          "min_amplitude": 0.9,
+          "std_amplitude": 20.11,
+          "count": 217768,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 217768,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.9325,
+          "representative_lon": 103.1595
+        },
+        "3": {
+          "avg_amplitude": 24.61,
+          "max_amplitude": 563.6,
+          "min_amplitude": 0.9,
+          "std_amplitude": 22.66,
+          "count": 163782,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 163782,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.8037,
+          "representative_lon": 102.9428
+        },
+        "4": {
+          "avg_amplitude": 25.14,
+          "max_amplitude": 443.3,
+          "min_amplitude": 0.8,
+          "std_amplitude": 23.99,
+          "count": 289517,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 289517,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.7691,
+          "representative_lon": 101.9439
+        },
+        "5": {
+          "avg_amplitude": 22.84,
+          "max_amplitude": 411.3,
+          "min_amplitude": 0.9,
+          "std_amplitude": 20.84,
+          "count": 148819,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 148819,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.9136,
+          "representative_lon": 101.7797
+        },
+        "6": {
+          "avg_amplitude": 21.02,
+          "max_amplitude": 334.8,
+          "min_amplitude": 1.0,
+          "std_amplitude": 18.36,
+          "count": 93262,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 93262,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.2917,
+          "representative_lon": 102.8964
+        },
+        "7": {
+          "avg_amplitude": 20.56,
+          "max_amplitude": 317.0,
+          "min_amplitude": 1.0,
+          "std_amplitude": 18.05,
+          "count": 33307,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 33307,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.3638,
+          "representative_lon": 103.9358
+        },
+        "8": {
+          "avg_amplitude": 20.3,
+          "max_amplitude": 259.8,
+          "min_amplitude": 1.0,
+          "std_amplitude": 18.68,
+          "count": 9571,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 9571,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.1564,
+          "representative_lon": 102.172
+        },
+        "9": {
+          "avg_amplitude": 18.87,
+          "max_amplitude": 291.9,
+          "min_amplitude": 0.9,
+          "std_amplitude": 16.39,
+          "count": 62416,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 62416,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.6446,
+          "representative_lon": 102.7875
+        },
+        "10": {
+          "avg_amplitude": 18.9,
+          "max_amplitude": 287.6,
+          "min_amplitude": 0.9,
+          "std_amplitude": 16.66,
+          "count": 74484,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 74484,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.3784,
+          "representative_lon": 103.9987
+        },
+        "11": {
+          "avg_amplitude": 23.95,
+          "max_amplitude": 741.9,
+          "min_amplitude": 1.0,
+          "std_amplitude": 22.91,
+          "count": 105773,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 105773,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.5492,
+          "representative_lon": 103.0525
+        },
+        "12": {
+          "avg_amplitude": 22.31,
+          "max_amplitude": 356.4,
+          "min_amplitude": 1.2,
+          "std_amplitude": 19.1,
+          "count": 26886,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 26886,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.4848,
+          "representative_lon": 104.0023
+        }
+      },
+      "total_records": 1333501
+    },
+    "Kep. Riau": {
+      "province_info": {
+        "name": "Kep. Riau",
+        "min_lat": -1.2965,
+        "max_lat": 3.3914,
+        "min_lon": 103.2858,
+        "max_lon": 109.1186,
+        "center_lat": 0.6862,
+        "center_lon": 104.2663,
+        "avg_amplitude": 24.52
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 25.9,
+          "max_amplitude": 356.4,
+          "min_amplitude": 1.7,
+          "std_amplitude": 24.65,
+          "count": 17296,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 16735,
+            "Sedang": 561,
+            "Tinggi": 0
+          },
+          "representative_lat": 1.0912,
+          "representative_lon": 104.4372
+        },
+        "2": {
+          "avg_amplitude": 24.17,
+          "max_amplitude": 329.1,
+          "min_amplitude": 2.2,
+          "std_amplitude": 22.0,
+          "count": 12468,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 12463,
+            "Sedang": 5,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.5224,
+          "representative_lon": 103.3807
+        },
+        "3": {
+          "avg_amplitude": 24.72,
+          "max_amplitude": 296.1,
+          "min_amplitude": 2.1,
+          "std_amplitude": 21.17,
+          "count": 24334,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 22017,
+            "Sedang": 2317,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.1986,
+          "representative_lon": 103.3521
+        },
+        "4": {
+          "avg_amplitude": 26.6,
+          "max_amplitude": 445.3,
+          "min_amplitude": 1.7,
+          "std_amplitude": 24.02,
+          "count": 54529,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 51618,
+            "Sedang": 2911,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.6553,
+          "representative_lon": 104.3839
+        },
+        "5": {
+          "avg_amplitude": 24.68,
+          "max_amplitude": 372.2,
+          "min_amplitude": 1.6,
+          "std_amplitude": 20.3,
+          "count": 46501,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 44137,
+            "Sedang": 2364,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.2305,
+          "representative_lon": 103.5293
+        },
+        "6": {
+          "avg_amplitude": 22.84,
+          "max_amplitude": 373.1,
+          "min_amplitude": 1.8,
+          "std_amplitude": 18.32,
+          "count": 32368,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 31584,
+            "Sedang": 784,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.301,
+          "representative_lon": 103.4041
+        },
+        "7": {
+          "avg_amplitude": 21.37,
+          "max_amplitude": 222.8,
+          "min_amplitude": 1.8,
+          "std_amplitude": 17.01,
+          "count": 11759,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 11707,
+            "Sedang": 52,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.2254,
+          "representative_lon": 103.4692
+        },
+        "8": {
+          "avg_amplitude": 27.49,
+          "max_amplitude": 262.0,
+          "min_amplitude": 2.3,
+          "std_amplitude": 25.02,
+          "count": 3363,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 3317,
+            "Sedang": 46,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.0961,
+          "representative_lon": 103.395
+        },
+        "9": {
+          "avg_amplitude": 20.76,
+          "max_amplitude": 289.5,
+          "min_amplitude": 1.6,
+          "std_amplitude": 17.4,
+          "count": 19665,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 19597,
+            "Sedang": 68,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.3827,
+          "representative_lon": 103.6
+        },
+        "10": {
+          "avg_amplitude": 21.74,
+          "max_amplitude": 281.9,
+          "min_amplitude": 2.0,
+          "std_amplitude": 18.99,
+          "count": 19474,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 19281,
+            "Sedang": 193,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.0779,
+          "representative_lon": 103.56
+        },
+        "11": {
+          "avg_amplitude": 24.03,
+          "max_amplitude": 286.0,
+          "min_amplitude": 1.8,
+          "std_amplitude": 20.77,
+          "count": 24043,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 23455,
+            "Sedang": 588,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.172,
+          "representative_lon": 103.3971
+        },
+        "12": {
+          "avg_amplitude": 22.0,
+          "max_amplitude": 232.8,
+          "min_amplitude": 2.2,
+          "std_amplitude": 18.04,
+          "count": 4775,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 4775,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.419,
+          "representative_lon": 103.5199
+        }
+      },
+      "total_records": 270575
+    },
+    "Lampung": {
+      "province_info": {
+        "name": "Lampung",
+        "min_lat": -6.1643,
+        "max_lat": -3.7263,
+        "min_lon": 103.5737,
+        "max_lon": 105.9165,
+        "center_lat": -4.8522,
+        "center_lon": 105.085,
+        "avg_amplitude": 23.2
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 22.68,
+          "max_amplitude": 299.8,
+          "min_amplitude": 1.8,
+          "std_amplitude": 18.73,
+          "count": 93518,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 92991,
+            "Sedang": 527,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.8096,
+          "representative_lon": 105.1086
+        },
+        "2": {
+          "avg_amplitude": 24.38,
+          "max_amplitude": 346.5,
+          "min_amplitude": 1.4,
+          "std_amplitude": 20.53,
+          "count": 114760,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 108270,
+            "Sedang": 6490,
+            "Tinggi": 0
+          },
+          "representative_lat": -4.9666,
+          "representative_lon": 105.7341
+        },
+        "3": {
+          "avg_amplitude": 24.56,
+          "max_amplitude": 386.9,
+          "min_amplitude": 1.5,
+          "std_amplitude": 20.91,
+          "count": 111600,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 101933,
+            "Sedang": 9667,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.9238,
+          "representative_lon": 104.086
+        },
+        "4": {
+          "avg_amplitude": 25.24,
+          "max_amplitude": 490.0,
+          "min_amplitude": 0.3,
+          "std_amplitude": 23.0,
+          "count": 156645,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 141953,
+            "Sedang": 14692,
+            "Tinggi": 0
+          },
+          "representative_lat": -4.9264,
+          "representative_lon": 103.6748
+        },
+        "5": {
+          "avg_amplitude": 25.48,
+          "max_amplitude": 389.8,
+          "min_amplitude": 1.7,
+          "std_amplitude": 23.0,
+          "count": 73454,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 63791,
+            "Sedang": 9663,
+            "Tinggi": 0
+          },
+          "representative_lat": -4.2615,
+          "representative_lon": 105.7748
+        },
+        "6": {
+          "avg_amplitude": 24.16,
+          "max_amplitude": 343.6,
+          "min_amplitude": 2.1,
+          "std_amplitude": 22.54,
+          "count": 43504,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 41402,
+            "Sedang": 2102,
+            "Tinggi": 0
+          },
+          "representative_lat": -5.5237,
+          "representative_lon": 105.5324
+        },
+        "7": {
+          "avg_amplitude": 21.9,
+          "max_amplitude": 408.9,
+          "min_amplitude": 2.0,
+          "std_amplitude": 19.95,
+          "count": 18184,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 18184,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -5.0853,
+          "representative_lon": 105.8044
+        },
+        "8": {
+          "avg_amplitude": 19.42,
+          "max_amplitude": 183.8,
+          "min_amplitude": 2.1,
+          "std_amplitude": 14.99,
+          "count": 4695,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 4695,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -5.0196,
+          "representative_lon": 105.6537
+        },
+        "9": {
+          "avg_amplitude": 18.19,
+          "max_amplitude": 239.4,
+          "min_amplitude": 1.8,
+          "std_amplitude": 13.43,
+          "count": 39411,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 39411,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.8425,
+          "representative_lon": 105.5272
+        },
+        "10": {
+          "avg_amplitude": 18.47,
+          "max_amplitude": 243.2,
+          "min_amplitude": 1.7,
+          "std_amplitude": 13.96,
+          "count": 22662,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 22662,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -5.2497,
+          "representative_lon": 105.8392
+        },
+        "11": {
+          "avg_amplitude": 20.28,
+          "max_amplitude": 343.6,
+          "min_amplitude": 1.3,
+          "std_amplitude": 16.56,
+          "count": 96071,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 96071,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -4.3047,
+          "representative_lon": 104.2348
+        },
+        "12": {
+          "avg_amplitude": 20.68,
+          "max_amplitude": 264.8,
+          "min_amplitude": 1.8,
+          "std_amplitude": 17.17,
+          "count": 18985,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 18985,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -4.1619,
+          "representative_lon": 104.249
+        }
+      },
+      "total_records": 793489
+    },
+    "Riau": {
+      "province_info": {
+        "name": "Riau",
+        "min_lat": -1.1212,
+        "max_lat": 2.8825,
+        "min_lon": 100.0261,
+        "max_lon": 103.8079,
+        "center_lat": 0.4805,
+        "center_lon": 101.806,
+        "avg_amplitude": 23.62
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 24.06,
+          "max_amplitude": 376.8,
+          "min_amplitude": 0.9,
+          "std_amplitude": 21.96,
+          "count": 139433,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 116064,
+            "Sedang": 23369,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.7479,
+          "representative_lon": 102.2571
+        },
+        "2": {
+          "avg_amplitude": 22.71,
+          "max_amplitude": 462.7,
+          "min_amplitude": 0.5,
+          "std_amplitude": 19.96,
+          "count": 207972,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 182832,
+            "Sedang": 25140,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.261,
+          "representative_lon": 100.1382
+        },
+        "3": {
+          "avg_amplitude": 22.8,
+          "max_amplitude": 414.6,
+          "min_amplitude": 0.8,
+          "std_amplitude": 19.6,
+          "count": 267192,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 226127,
+            "Sedang": 41065,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.7942,
+          "representative_lon": 102.2367
+        },
+        "4": {
+          "avg_amplitude": 23.7,
+          "max_amplitude": 431.7,
+          "min_amplitude": 0.8,
+          "std_amplitude": 20.55,
+          "count": 565137,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 467548,
+            "Sedang": 97589,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.2337,
+          "representative_lon": 103.4391
+        },
+        "5": {
+          "avg_amplitude": 24.1,
+          "max_amplitude": 411.3,
+          "min_amplitude": 0.9,
+          "std_amplitude": 20.03,
+          "count": 305567,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 225719,
+            "Sedang": 79848,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.9136,
+          "representative_lon": 101.7797
+        },
+        "6": {
+          "avg_amplitude": 22.53,
+          "max_amplitude": 420.4,
+          "min_amplitude": 1.0,
+          "std_amplitude": 17.6,
+          "count": 206394,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 163447,
+            "Sedang": 42947,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.2513,
+          "representative_lon": 102.3014
+        },
+        "7": {
+          "avg_amplitude": 22.37,
+          "max_amplitude": 273.1,
+          "min_amplitude": 1.0,
+          "std_amplitude": 17.09,
+          "count": 78346,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 63874,
+            "Sedang": 14472,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.6996,
+          "representative_lon": 100.7124
+        },
+        "8": {
+          "avg_amplitude": 23.28,
+          "max_amplitude": 288.0,
+          "min_amplitude": 1.0,
+          "std_amplitude": 19.51,
+          "count": 72671,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 53773,
+            "Sedang": 18898,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.9237,
+          "representative_lon": 101.4915
+        },
+        "9": {
+          "avg_amplitude": 20.98,
+          "max_amplitude": 336.5,
+          "min_amplitude": 0.9,
+          "std_amplitude": 17.85,
+          "count": 103985,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 91070,
+            "Sedang": 12915,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.6721,
+          "representative_lon": 100.3218
+        },
+        "10": {
+          "avg_amplitude": 22.73,
+          "max_amplitude": 376.0,
+          "min_amplitude": 0.9,
+          "std_amplitude": 19.88,
+          "count": 126293,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 101837,
+            "Sedang": 24456,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.1371,
+          "representative_lon": 100.3351
+        },
+        "11": {
+          "avg_amplitude": 24.85,
+          "max_amplitude": 476.9,
+          "min_amplitude": 0.8,
+          "std_amplitude": 23.27,
+          "count": 135374,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 112461,
+            "Sedang": 22913,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.5453,
+          "representative_lon": 100.528
+        },
+        "12": {
+          "avg_amplitude": 22.09,
+          "max_amplitude": 354.4,
+          "min_amplitude": 0.9,
+          "std_amplitude": 19.02,
+          "count": 50860,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 41960,
+            "Sedang": 8900,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.4427,
+          "representative_lon": 100.3951
+        }
+      },
+      "total_records": 2259224
+    },
+    "Sumatera Barat": {
+      "province_info": {
+        "name": "Sumatera Barat",
+        "min_lat": -4.0136,
+        "max_lat": 0.9025,
+        "min_lon": 98.6008,
+        "max_lon": 101.89,
+        "center_lat": -0.7711,
+        "center_lon": 100.6202,
+        "avg_amplitude": 22.11
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 22.76,
+          "max_amplitude": 357.5,
+          "min_amplitude": 0.9,
+          "std_amplitude": 20.2,
+          "count": 121451,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 118963,
+            "Sedang": 2488,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.7514,
+          "representative_lon": 100.9203
+        },
+        "2": {
+          "avg_amplitude": 22.26,
+          "max_amplitude": 462.7,
+          "min_amplitude": 0.5,
+          "std_amplitude": 19.4,
+          "count": 190353,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 188195,
+            "Sedang": 2158,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.261,
+          "representative_lon": 100.1382
+        },
+        "3": {
+          "avg_amplitude": 22.49,
+          "max_amplitude": 432.9,
+          "min_amplitude": 0.8,
+          "std_amplitude": 19.93,
+          "count": 179306,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 169006,
+            "Sedang": 10300,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.11,
+          "representative_lon": 98.7274
+        },
+        "4": {
+          "avg_amplitude": 22.72,
+          "max_amplitude": 357.3,
+          "min_amplitude": 0.8,
+          "std_amplitude": 20.33,
+          "count": 331642,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 321109,
+            "Sedang": 10533,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.4049,
+          "representative_lon": 101.2787
+        },
+        "5": {
+          "avg_amplitude": 22.89,
+          "max_amplitude": 426.5,
+          "min_amplitude": 0.9,
+          "std_amplitude": 20.24,
+          "count": 162031,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 156478,
+            "Sedang": 5553,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.844,
+          "representative_lon": 101.6969
+        },
+        "6": {
+          "avg_amplitude": 20.95,
+          "max_amplitude": 286.4,
+          "min_amplitude": 1.0,
+          "std_amplitude": 17.32,
+          "count": 110607,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 108772,
+            "Sedang": 1835,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.2213,
+          "representative_lon": 98.6488
+        },
+        "7": {
+          "avg_amplitude": 21.3,
+          "max_amplitude": 273.1,
+          "min_amplitude": 1.0,
+          "std_amplitude": 17.37,
+          "count": 36296,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 36249,
+            "Sedang": 47,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.6996,
+          "representative_lon": 100.7124
+        },
+        "8": {
+          "avg_amplitude": 22.07,
+          "max_amplitude": 286.1,
+          "min_amplitude": 1.0,
+          "std_amplitude": 19.12,
+          "count": 38600,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 38504,
+            "Sedang": 96,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.1468,
+          "representative_lon": 99.747
+        },
+        "9": {
+          "avg_amplitude": 20.39,
+          "max_amplitude": 336.5,
+          "min_amplitude": 0.9,
+          "std_amplitude": 17.63,
+          "count": 54332,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 53723,
+            "Sedang": 609,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.6721,
+          "representative_lon": 100.3218
+        },
+        "10": {
+          "avg_amplitude": 20.51,
+          "max_amplitude": 312.0,
+          "min_amplitude": 0.9,
+          "std_amplitude": 18.24,
+          "count": 56052,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 56022,
+            "Sedang": 30,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.2625,
+          "representative_lon": 99.709
+        },
+        "11": {
+          "avg_amplitude": 22.73,
+          "max_amplitude": 476.9,
+          "min_amplitude": 0.8,
+          "std_amplitude": 21.47,
+          "count": 77171,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 72811,
+            "Sedang": 4360,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.5453,
+          "representative_lon": 100.528
+        },
+        "12": {
+          "avg_amplitude": 20.8,
+          "max_amplitude": 354.4,
+          "min_amplitude": 0.9,
+          "std_amplitude": 18.76,
+          "count": 27771,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 27638,
+            "Sedang": 133,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.4427,
+          "representative_lon": 100.3951
+        }
+      },
+      "total_records": 1385612
+    },
+    "Sumatera Selatan": {
+      "province_info": {
+        "name": "Sumatera Selatan",
+        "min_lat": -4.9242,
+        "max_lat": -1.6263,
+        "min_lon": 102.0691,
+        "max_lon": 106.188,
+        "center_lat": -3.2044,
+        "center_lon": 104.1217,
+        "avg_amplitude": 22.79
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 22.59,
+          "max_amplitude": 437.1,
+          "min_amplitude": 0.9,
+          "std_amplitude": 19.78,
+          "count": 245970,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 245815,
+            "Sedang": 155,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.4476,
+          "representative_lon": 104.3017
+        },
+        "2": {
+          "avg_amplitude": 23.2,
+          "max_amplitude": 408.2,
+          "min_amplitude": 0.9,
+          "std_amplitude": 20.46,
+          "count": 375813,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 374713,
+            "Sedang": 1100,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.9325,
+          "representative_lon": 103.1595
+        },
+        "3": {
+          "avg_amplitude": 24.36,
+          "max_amplitude": 563.6,
+          "min_amplitude": 0.9,
+          "std_amplitude": 21.83,
+          "count": 318026,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 316226,
+            "Sedang": 1800,
+            "Tinggi": 0
+          },
+          "representative_lat": -1.8037,
+          "representative_lon": 102.9428
+        },
+        "4": {
+          "avg_amplitude": 25.03,
+          "max_amplitude": 414.8,
+          "min_amplitude": 0.8,
+          "std_amplitude": 23.8,
+          "count": 550350,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 549570,
+            "Sedang": 780,
+            "Tinggi": 0
+          },
+          "representative_lat": -4.4593,
+          "representative_lon": 103.2801
+        },
+        "5": {
+          "avg_amplitude": 23.86,
+          "max_amplitude": 393.6,
+          "min_amplitude": 0.9,
+          "std_amplitude": 22.51,
+          "count": 249350,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 248281,
+            "Sedang": 1069,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.47,
+          "representative_lon": 105.9386
+        },
+        "6": {
+          "avg_amplitude": 21.92,
+          "max_amplitude": 358.5,
+          "min_amplitude": 0.9,
+          "std_amplitude": 20.34,
+          "count": 169804,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 169804,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.6163,
+          "representative_lon": 102.8984
+        },
+        "7": {
+          "avg_amplitude": 19.83,
+          "max_amplitude": 374.9,
+          "min_amplitude": 1.0,
+          "std_amplitude": 17.95,
+          "count": 69916,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 69916,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.0432,
+          "representative_lon": 105.8934
+        },
+        "8": {
+          "avg_amplitude": 19.6,
+          "max_amplitude": 259.8,
+          "min_amplitude": 1.0,
+          "std_amplitude": 16.85,
+          "count": 17384,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 17384,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.1564,
+          "representative_lon": 102.172
+        },
+        "9": {
+          "avg_amplitude": 17.93,
+          "max_amplitude": 291.9,
+          "min_amplitude": 0.8,
+          "std_amplitude": 14.98,
+          "count": 114355,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 114355,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.6446,
+          "representative_lon": 102.7875
+        },
+        "10": {
+          "avg_amplitude": 18.21,
+          "max_amplitude": 317.5,
+          "min_amplitude": 0.9,
+          "std_amplitude": 15.55,
+          "count": 115293,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 115293,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -3.3681,
+          "representative_lon": 105.3462
+        },
+        "11": {
+          "avg_amplitude": 21.41,
+          "max_amplitude": 536.1,
+          "min_amplitude": 1.0,
+          "std_amplitude": 19.13,
+          "count": 250283,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 250283,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.2097,
+          "representative_lon": 103.4463
+        },
+        "12": {
+          "avg_amplitude": 22.64,
+          "max_amplitude": 374.8,
+          "min_amplitude": 0.9,
+          "std_amplitude": 19.97,
+          "count": 62563,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 62563,
+            "Sedang": 0,
+            "Tinggi": 0
+          },
+          "representative_lat": -2.0395,
+          "representative_lon": 105.1537
+        }
+      },
+      "total_records": 2539107
+    },
+    "Sumatera Utara": {
+      "province_info": {
+        "name": "Sumatera Utara",
+        "min_lat": -0.6372,
+        "max_lat": 4.2995,
+        "min_lon": 97.0625,
+        "max_lon": 100.4228,
+        "center_lat": 2.1892,
+        "center_lon": 99.1703,
+        "avg_amplitude": 24.94
+      },
+      "monthly_predictions": {
+        "1": {
+          "avg_amplitude": 25.13,
+          "max_amplitude": 330.8,
+          "min_amplitude": 1.4,
+          "std_amplitude": 20.84,
+          "count": 74308,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 51857,
+            "Sedang": 22451,
+            "Tinggi": 0
+          },
+          "representative_lat": 1.4275,
+          "representative_lon": 100.1586
+        },
+        "2": {
+          "avg_amplitude": 23.06,
+          "max_amplitude": 462.7,
+          "min_amplitude": 1.3,
+          "std_amplitude": 17.63,
+          "count": 113838,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 86238,
+            "Sedang": 27600,
+            "Tinggi": 0
+          },
+          "representative_lat": -0.261,
+          "representative_lon": 100.1382
+        },
+        "3": {
+          "avg_amplitude": 22.92,
+          "max_amplitude": 432.9,
+          "min_amplitude": 1.3,
+          "std_amplitude": 17.23,
+          "count": 137057,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 85648,
+            "Sedang": 51409,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.11,
+          "representative_lon": 98.7274
+        },
+        "4": {
+          "avg_amplitude": 24.3,
+          "max_amplitude": 310.5,
+          "min_amplitude": 1.2,
+          "std_amplitude": 19.1,
+          "count": 211208,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 134773,
+            "Sedang": 76435,
+            "Tinggi": 0
+          },
+          "representative_lat": 4.055,
+          "representative_lon": 97.8481
+        },
+        "5": {
+          "avg_amplitude": 25.36,
+          "max_amplitude": 313.6,
+          "min_amplitude": 1.2,
+          "std_amplitude": 19.6,
+          "count": 128464,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 71275,
+            "Sedang": 57189,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.2098,
+          "representative_lon": 99.7762
+        },
+        "6": {
+          "avg_amplitude": 22.46,
+          "max_amplitude": 378.1,
+          "min_amplitude": 1.3,
+          "std_amplitude": 17.3,
+          "count": 69465,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 43302,
+            "Sedang": 26163,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.6361,
+          "representative_lon": 97.7085
+        },
+        "7": {
+          "avg_amplitude": 23.43,
+          "max_amplitude": 270.9,
+          "min_amplitude": 1.4,
+          "std_amplitude": 18.41,
+          "count": 34377,
+          "dominant_level": "Sedang",
+          "level_distribution": {
+            "Rendah": 15020,
+            "Sedang": 19357,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.1653,
+          "representative_lon": 97.2986
+        },
+        "8": {
+          "avg_amplitude": 24.47,
+          "max_amplitude": 320.2,
+          "min_amplitude": 1.3,
+          "std_amplitude": 20.34,
+          "count": 60696,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 38224,
+            "Sedang": 22472,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.6934,
+          "representative_lon": 97.8306
+        },
+        "9": {
+          "avg_amplitude": 23.33,
+          "max_amplitude": 336.5,
+          "min_amplitude": 1.4,
+          "std_amplitude": 18.14,
+          "count": 48436,
+          "dominant_level": "Rendah",
+          "level_distribution": {
+            "Rendah": 24524,
+            "Sedang": 23912,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.6721,
+          "representative_lon": 100.3218
+        },
+        "10": {
+          "avg_amplitude": 27.03,
+          "max_amplitude": 376.0,
+          "min_amplitude": 1.3,
+          "std_amplitude": 21.06,
+          "count": 55448,
+          "dominant_level": "Sedang",
+          "level_distribution": {
+            "Rendah": 14015,
+            "Sedang": 41433,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.1371,
+          "representative_lon": 100.3351
+        },
+        "11": {
+          "avg_amplitude": 27.7,
+          "max_amplitude": 424.4,
+          "min_amplitude": 1.6,
+          "std_amplitude": 23.07,
+          "count": 46130,
+          "dominant_level": "Sedang",
+          "level_distribution": {
+            "Rendah": 14490,
+            "Sedang": 31640,
+            "Tinggi": 0
+          },
+          "representative_lat": 2.0163,
+          "representative_lon": 99.5173
+        },
+        "12": {
+          "avg_amplitude": 28.03,
+          "max_amplitude": 354.4,
+          "min_amplitude": 1.7,
+          "std_amplitude": 23.28,
+          "count": 10032,
+          "dominant_level": "Sedang",
+          "level_distribution": {
+            "Rendah": 2032,
+            "Sedang": 8000,
+            "Tinggi": 0
+          },
+          "representative_lat": 0.4427,
+          "representative_lon": 100.3951
+        }
+      },
+      "total_records": 989459
+    }
+  },
+  "generated_at": "2025-11-30T15:51:34.375193"
+}

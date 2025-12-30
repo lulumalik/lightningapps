@@ -51,12 +51,12 @@ class PredictionProvider extends ChangeNotifier {
     ),
     Province(
       name: 'Kep. Riau',
-      minLat: -1.2965,
-      maxLat: 3.3914,
-      minLon: 103.2858,
-      maxLon: 109.1186,
-      centerLat: 0.6862,
-      centerLon: 104.2663,
+      minLat: 0.0000,
+      maxLat: 4.5000,
+      minLon: 103.8500,
+      maxLon: 109.0000,
+      centerLat: 1.0000,
+      centerLon: 106.4250,
       avgAmplitude: 24.52,
     ),
     Province(
@@ -93,10 +93,10 @@ class PredictionProvider extends ChangeNotifier {
       name: 'Bangka Belitung',
       minLat: -3.3341,
       maxLat: -1.5041,
-      minLon: 105.1141,
+      minLon: 106.2000,
       maxLon: 108.8323,
       centerLat: -2.3892,
-      centerLon: 106.3608,
+      centerLon: 107.5162,
       avgAmplitude: 24.25,
     ),
     Province(
@@ -116,6 +116,10 @@ class PredictionProvider extends ChangeNotifier {
   PredictionResult? _predictionResult;
   bool _isLoading = false;
   String? _error;
+  
+  // Cache predictions per province for consistency when switching back
+  final Map<String, PredictionResult> _predictionCache = {};
+  DateTime? _cacheDate; // Track cache date to invalidate on new day
 
   // Getters
   List<Province> get provinces => _provinces;
@@ -129,7 +133,29 @@ class PredictionProvider extends ChangeNotifier {
   /// Select a province
   void selectProvince(Province? province) {
     _selectedProvince = province;
-    _predictionResult = null;
+    
+    // Check if we have a cached prediction for this province
+    if (province != null && _predictionCache.containsKey(province.name)) {
+      // Check if cache is still valid (same day)
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      
+      if (_cacheDate != null && 
+          _cacheDate!.year == today.year && 
+          _cacheDate!.month == today.month && 
+          _cacheDate!.day == today.day) {
+        _predictionResult = _predictionCache[province.name];
+        print('📦 Using cached prediction for ${province.name}');
+      } else {
+        // Cache expired (new day), clear it
+        _predictionCache.clear();
+        _predictionResult = null;
+        print('🔄 Cache expired, cleared for new day');
+      }
+    } else {
+      _predictionResult = null;
+    }
+    
     _error = null;
     notifyListeners();
   }
@@ -161,19 +187,36 @@ class PredictionProvider extends ChangeNotifier {
       return;
     }
 
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    
+    // Check if we already have a valid cached prediction for this province today
+    if (_predictionCache.containsKey(_selectedProvince!.name) &&
+        _cacheDate != null &&
+        _cacheDate!.year == today.year &&
+        _cacheDate!.month == today.month &&
+        _cacheDate!.day == today.day) {
+      // Use cached prediction
+      _predictionResult = _predictionCache[_selectedProvince!.name];
+      print('📦 Using cached prediction for ${_selectedProvince!.name} (already predicted today)');
+      notifyListeners();
+      return;
+    }
+
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
-      // Selalu gunakan tanggal hari ini untuk prediksi H, H+1, H+2
-      final now = DateTime.now();
-      final today = DateTime(now.year, now.month, now.day);
-      
       _predictionResult = await _predictionService.predict(
         province: _selectedProvince!,
         date: today,
       );
+      
+      // Cache the prediction for this province
+      _predictionCache[_selectedProvince!.name] = _predictionResult!;
+      _cacheDate = today;
+      print('💾 Cached NEW prediction for ${_selectedProvince!.name}');
     } catch (e) {
       _error = 'Terjadi kesalahan: ${e.toString()}';
     } finally {
@@ -196,6 +239,17 @@ class PredictionProvider extends ChangeNotifier {
     _predictionResult = null;
     _error = null;
     _isLoading = false;
+    _predictionCache.clear(); // Clear cache on reset
+    _cacheDate = null;
+    notifyListeners();
+  }
+  
+  /// Clear prediction cache (for manual refresh)
+  void clearCache() {
+    _predictionCache.clear();
+    _cacheDate = null;
+    _predictionResult = null;
+    print('🗑️ Prediction cache cleared');
     notifyListeners();
   }
 }

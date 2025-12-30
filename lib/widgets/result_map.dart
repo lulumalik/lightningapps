@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import '../models/prediction_result.dart';
 import '../services/province_service.dart';
+import '../services/kotkab_service.dart';
 
 class ResultMap extends StatefulWidget {
   final PredictionResult result;
@@ -15,7 +16,9 @@ class ResultMap extends StatefulWidget {
 
 class _ResultMapState extends State<ResultMap> {
   Province? _province;
+  List<Kotkab> _kotkabs = [];
   bool _isLoading = true;
+  final MapController _mapController = MapController();
 
   @override
   void initState() {
@@ -23,15 +26,38 @@ class _ResultMapState extends State<ResultMap> {
     _loadProvince();
   }
 
+  @override
+  void didUpdateWidget(ResultMap oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    
+    // Check if province changed
+    if (oldWidget.result.provinceName != widget.result.provinceName) {
+      print('🗺️ Province changed from ${oldWidget.result.provinceName} to ${widget.result.provinceName}');
+      _loadProvince(); // Reload province data and update map
+    }
+  }
+
   Future<void> _loadProvince() async {
     try {
       await ProvinceService.loadProvinces();
       final province = ProvinceService.findProvinceByName(widget.result.provinceName);
       
+      // Load kotkabs for this province
+      final kotkabs = await KotkabService.loadKotkabsForProvince(widget.result.provinceName);
+      
       setState(() {
         _province = province;
+        _kotkabs = kotkabs;
         _isLoading = false;
       });
+      
+      // Move map to new province center
+      if (province != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _mapController.move(province.center, 7.0);
+          print('🎯 Map moved to ${province.name}: ${province.center}');
+        });
+      }
     } catch (e) {
       print('Error loading province: $e');
       setState(() {
@@ -87,6 +113,7 @@ class _ResultMapState extends State<ResultMap> {
       child: Stack(
         children: [
           FlutterMap(
+            mapController: _mapController,
             options: MapOptions(
               initialCenter: center,
               initialZoom: 7.0,
@@ -101,9 +128,14 @@ class _ResultMapState extends State<ResultMap> {
                 maxZoom: 19,
               ),
               
-              // Province boundary polygon from GeoJSON
+              // Province boundary polygon from GeoJSON (lighter)
               PolygonLayer(
                 polygons: _buildProvincePolygon(),
+              ),
+              
+              // Kotkab polygons untuk area kabupaten/kota yang terdeteksi
+              PolygonLayer(
+                polygons: _buildKotkabPolygons(),
               ),
             ],
           ),
@@ -156,7 +188,7 @@ class _ResultMapState extends State<ResultMap> {
       return [];
     }
     
-    // Create polygons from GeoJSON coordinates
+    // Create polygons from GeoJSON coordinates (lighter untuk background)
     final polygons = <Polygon>[];
     
     for (final polygonCoords in _province!.coordinates) {
@@ -165,14 +197,79 @@ class _ResultMapState extends State<ResultMap> {
       polygons.add(
         Polygon(
           points: polygonCoords,
-          color: widget.result.overallDangerLevel.color.withOpacity(0.1),
-          borderColor: widget.result.overallDangerLevel.color.withOpacity(0.8),
-          borderStrokeWidth: 2,
+          color: Colors.grey.withOpacity(0.05), // Lebih transparan
+          borderColor: widget.result.overallDangerLevel.color.withOpacity(0.6),
+          borderStrokeWidth: 2.5,
           isFilled: true,
         ),
       );
     }
     
     return polygons;
+  }
+
+  /// Build kotkab polygons untuk area kabupaten/kota yang terdeteksi
+  List<Polygon> _buildKotkabPolygons() {
+    final polygons = <Polygon>[];
+    
+    // Gabungkan semua affected locations dari H, H+1, H+2
+    final allLocations = <String>{};
+    allLocations.addAll(widget.result.dayH.affectedLocations);
+    allLocations.addAll(widget.result.dayH1.affectedLocations);
+    allLocations.addAll(widget.result.dayH2.affectedLocations);
+    
+    // Buat polygon untuk setiap kabupaten/kota yang terdeteksi
+    for (final cityName in allLocations) {
+      final kotkab = KotkabService.findKotkabByName(cityName, widget.result.provinceName, _kotkabs);
+      if (kotkab != null && kotkab.coordinates.isNotEmpty) {
+        // Tentukan warna berdasarkan danger level tertinggi untuk kota ini
+        final dangerLevel = _getDangerLevelForCity(cityName);
+        
+        // Create polygon for each coordinate set in the kotkab
+        for (final polygonCoords in kotkab.coordinates) {
+          if (polygonCoords.isNotEmpty) {
+            polygons.add(
+              Polygon(
+                points: polygonCoords,
+                color: dangerLevel.color.withOpacity(0.3),
+                borderColor: dangerLevel.color.withOpacity(0.9),
+                borderStrokeWidth: 2.5,
+                isFilled: true,
+              ),
+            );
+          }
+        }
+      }
+    }
+    
+    return polygons;
+  }
+
+  /// Dapatkan danger level tertinggi untuk kota tertentu
+  DangerLevel _getDangerLevelForCity(String cityName) {
+    var highestLevel = DangerLevel.rendah;
+    
+    // Cek di H
+    if (widget.result.dayH.affectedLocations.contains(cityName)) {
+      if (widget.result.dayH.dangerLevel.index > highestLevel.index) {
+        highestLevel = widget.result.dayH.dangerLevel;
+      }
+    }
+    
+    // Cek di H+1
+    if (widget.result.dayH1.affectedLocations.contains(cityName)) {
+      if (widget.result.dayH1.dangerLevel.index > highestLevel.index) {
+        highestLevel = widget.result.dayH1.dangerLevel;
+      }
+    }
+    
+    // Cek di H+2
+    if (widget.result.dayH2.affectedLocations.contains(cityName)) {
+      if (widget.result.dayH2.dangerLevel.index > highestLevel.index) {
+        highestLevel = widget.result.dayH2.dangerLevel;
+      }
+    }
+    
+    return highestLevel;
   }
 }

@@ -128,6 +128,10 @@ class PredictionService {
     final dangerLevel = DangerLevel.fromAmplitude(predictedAmplitude);
     
     // Get location from cluster data based on danger level
+    print('[PredictionService] Getting cluster location for ${province.name}, danger level: ${dangerLevel.displayName}');
+    print('[PredictionService] Province bounds: lat(${province.minLat.toStringAsFixed(2)} to ${province.maxLat.toStringAsFixed(2)}), '
+          'lon(${province.minLon.toStringAsFixed(2)} to ${province.maxLon.toStringAsFixed(2)})');
+    
     final location = await ClusterLocationService.getLocationForDangerLevel(
       dangerLevel: dangerLevel,
       centerLat: province.centerLat,
@@ -140,6 +144,8 @@ class PredictionService {
     
     final lat = location?.latitude ?? province.centerLat;
     final lon = location?.longitude ?? province.centerLon;
+    
+    print('[PredictionService] Final coordinates: (${lat.toStringAsFixed(4)}, ${lon.toStringAsFixed(4)})');
     
     // Estimate strike count based on amplitude and province size
     final areaFactor = (province.maxLat - province.minLat) * 
@@ -175,32 +181,48 @@ class PredictionService {
 
   List<String> _getAffectedLocations(Province province, double lat, double lon, DangerLevel dangerLevel) {
     // Tentukan radius berdasarkan danger level
+    // Diperbesar untuk meningkatkan variasi kabupaten yang terdeteksi
     double radiusKm;
     int maxCities;
     
     switch (dangerLevel) {
       case DangerLevel.rendah:
-        radiusKm = 100.0; // Radius lebih kecil untuk bahaya rendah
-        maxCities = 3;
+        radiusKm = 150.0; // Diperbesar dari 100km ke 150km
+        maxCities = 5; // Diperbesar dari 3 ke 5
         break;
       case DangerLevel.sedang:
-        radiusKm = 150.0; // Radius sedang
-        maxCities = 5;
+        radiusKm = 200.0; // Diperbesar dari 150km ke 200km
+        maxCities = 8; // Diperbesar dari 5 ke 8
         break;
       case DangerLevel.tinggi:
-        radiusKm = 200.0; // Radius lebih besar untuk bahaya tinggi
-        maxCities = 8;
+        radiusKm = 250.0; // Diperbesar dari 200km ke 250km
+        maxCities = 12; // Diperbesar dari 8 ke 12
         break;
     }
     
+    print('[PredictionService] Searching cities near (${lat.toStringAsFixed(4)}, ${lon.toStringAsFixed(4)}) '
+          'in ${province.name} with radius ${radiusKm}km');
+    
+    // Get recently used cities to exclude
+    final recentCities = ClusterLocationService.getRecentlyUsedCities();
+    print('[PredictionService] Excluding ${recentCities.length} recently used cities');
+    
     // Cari beberapa kota/kabupaten terdekat dari koordinat
-    return CityLocatorService.findNearestCities(
+    final cities = CityLocatorService.findNearestCities(
       latitude: lat,
       longitude: lon,
       provinceName: province.name,
       radiusKm: radiusKm,
       maxCities: maxCities,
+      excludeCities: recentCities, // Exclude recently used cities
     );
+    
+    print('[PredictionService] Found ${cities.length} cities: ${cities.take(5).join(", ")}${cities.length > 5 ? "..." : ""}');
+    
+    // Track cities to avoid repetition in future predictions
+    ClusterLocationService.addCityToRecentHistory(cities);
+    
+    return cities;
   }
 
   /// Get danger level from amplitude value
